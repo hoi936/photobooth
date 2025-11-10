@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoBooth - Chỉnh Sửa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <main class="content-card editor-layout">
+    
+    <div class="editor-preview">
+      <h1>Trang Trí Ảnh</h1>
+      <div id="photostrip-container">
+        <div id="loading">Đang tải và ghép ảnh...</div>
+        <img id="finalStrip" class="photo-strip" alt="Bản xem trước ảnh dải">
+        
+        <div id="footer-text">
+          <img src="images/cat.png" alt="doodle" class="footer-doodle">
+          <span>PHOTOBOOTH NHÀ XÍU</span>
+          <img src="images/nature.png" alt="doodle" class="footer-doodle">
+        </div>
+        
+        </div>
+    </div>
+
+    <div class="editor-tools">
+      
+      <div class="tools-section">
+        <h3>1. Chọn Bố Cục</h3>
+        <div class="layout-controls">
+          <button id="layout-strip" class="layout-button selected" onclick="drawPhotostrip('strip')">Dọc (4x1)</button>
+          <button id="layout-grid" class="layout-button" onclick="drawPhotostrip('grid')">Lưới (2x2)</button>
+        </div>
+      </div>
+
+      <div class="tools-section">
+        <h3>2. Chọn Khung Màu (Nền)</h3>
+        <div class="color-controls">
+          <button class="color-swatch" style="background-color: #FFFFFF;"></button>
+          <button class="color-swatch" style="background-color: #FFC0CB;"></button>
+          <button class="color-swatch" style="background-color: #ADD8E6;"></button>
+          <button class="color-swatch" style="background-color: #90EE90;"></button>
+          <button class="color-swatch" style="background-color: #000000;"></button>
+        </div>
+      </div>
+
+      <div class="tools-section">
+        <h3>3. Chọn Viền Hiệu Ứng (CSS)</h3>
+        <div class="frame-controls" id="frameSelector">
+          <button class="frame-button" data-frame-class="">Không</button>
+          <button class="frame-button frame1" data-frame-class="frame1"></button>
+          <button class="frame-button frame2" data-frame-class="frame2"></button>
+          <button class="frame-button frame3" data-frame-class="frame3"></button>
+        </div>
+      </div>
+      
+      <div class="tools-section">
+        <h3>4. Chọn Gói Sticker (Theme)</h3>
+        <div class="theme-gallery">
+          <button class="theme-button" data-theme="none">Xóa Hết</button>
+          <button class="theme-button" data-theme="christmas">🎄 Giáng Sinh</button>
+          <button class="theme-button" data-theme="cute">💖 Cute</button>
+          <button class="theme-button" data-theme="weather">☀️ Thời Tiết</button>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="action-buttons">
+      <button id="downloadBtn" class="button-main">⬇️ Tải Ảnh Về</button>
+      <a href="index.html" class="button-secondary">Chụp lại từ đầu</a>
+    </div>
+
+  </main> 
+
+  <canvas id="composeCanvas" style="display: none;"></canvas>
+  <script src="editor.js"></script>
+</body>
+</html>

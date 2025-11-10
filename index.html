@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoBooth - Chụp Ảnh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="content-card">
+
+    <h1>Bước 1: Chọn Filter & Chụp Ảnh</h1>
+    
+    <div class="controls-container">
+      <strong>Chọn Bộ lọc (Filter):</strong>
+      <div class="filter-controls" id="filterSelector">
+        
+        <button class="filter-button selected" onclick="selectFilter('none', this)">Bình thường</button>
+        
+        <button class="filter-button" onclick="selectFilter('grayscale(100%)', this)">Trắng Đen</button>
+        
+        <button class="filter-button" onclick="selectFilter('brightness(1.1) contrast(0.9) saturate(0.85)', this)">Da Sáng</button>
+        
+        <button class="filter-button" onclick="selectFilter('sepia(0.2) saturate(1.2) brightness(1.05) blur(0.3px)', this)">Mơ Màng</button>
+        
+        <button class="filter-button" onclick="selectFilter('saturate(1.4) contrast(1.1) sepia(0.2)', this)">Ấm Áp</button>
+
+      </div>
+    </div>
+    <div class="booth-container">
+      <div class="video-wrapper">
+        <video id="video" autoplay></video>
+        <div id="countdown" class="countdown-overlay">3</div>
+      </div>
+    </div>
+    
+    <div class="snapshot-gallery-wrapper">
+      <strong>Ảnh đã chụp:</strong>
+      <div id="snapshot-gallery">
+        </div>
+    </div>
+
+    <div class="controls-container">
+      <div class="count-controls">
+        <strong>Chọn số lượng:</strong>
+        <label><input type="radio" name="photoCount" value="4" checked> 4 Ảnh</label>
+        <label><input type="radio" name="photoCount" value="6"> 6 Ảnh</label>
+      </div>
+    </div>
+
+    <div class="button-wrapper">
+      <button id="takePhotoBtn" class="button-main">📸 Bắt Đầu Chụp</button>
+    </div>
+
+  </main> 
+
+  <canvas id="canvas" style="display: none;"></canvas>
+  <script src="capture.js"></script>
+</body>
+</html>

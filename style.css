@@ -1,0 +1,346 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url('1.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center center;
+  background-color: #f0f8ff;
+  padding: 20px;
+  min-height: 100vh;
+}
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+.content-card {
+  width: 100%;
+  max-width: 800px; 
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  margin-top: 20px;
+}
+
+/* --- TRANG 1: CHỤP ẢNH --- */
+.booth-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+.video-wrapper {
+  position: relative;
+  width: 320px;
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 5px solid #333;
+}
+video {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1);
+  object-fit: cover;
+  transition: filter 0.3s;
+}
+.snapshot-gallery-wrapper {
+  width: 100%;
+  margin-top: 15px;
+}
+#snapshot-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  overflow-y: auto;
+}
+.snapshot-slot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #FFF6F6;
+  border: 2px dashed #FFC0CB;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.snapshot-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.button-wrapper {
+  text-align: center;
+  margin-top: 10px;
+}
+.countdown-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 100px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 10px black;
+  z-index: 10;
+  background-color: rgba(0,0,0,0.2);
+}
+.controls-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  background: none; 
+  box-shadow: none;
+  width: 100%;
+  padding: 0;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 600px;
+}
+.filter-controls, .count-controls, .layout-controls { 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.filter-button {
+  padding: 8px 12px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-button.selected {
+  border-color: #E91E63;
+  background: #FFEFF3;
+  color: #E91E63;
+  font-weight: bold;
+}
+
+/* --- TRANG 2: CHỈNH SỬA --- */
+.editor-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px; 
+}
+.editor-preview {
+  min-width: 320px;
+}
+.editor-tools {
+  width: 350px;
+  background: none;
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tools-section {
+  background: #ffffff;
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 10px;
+}
+.tools-section h3 {
+  margin-top: 0;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 5px;
+  color: #E91E63;
+}
+
+#photostrip-container {
+  width: 320px;
+  margin: 0 auto;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 15px 15px 50px 15px; 
+  border-radius: 10px;
+  background: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+#loading {
+  font-style: italic;
+  color: #555;
+}
+.photo-strip {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 5px solid transparent; 
+  box-sizing: border-box;
+  display: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* MỚI: Cập nhật style cho footer */
+#footer-text {
+  z-index: 5;
+  color: #555;
+  font-weight: bold;
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  margin-top: 10px; 
+  position: absolute;
+  bottom: 15px;
+  
+  /* Căn giữa kiểu flex (giống ảnh mẫu) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Khoảng cách giữa icon và chữ */
+}
+
+/* MỚI: Style cho 2 icon doodle */
+.footer-doodle {
+  width: 20px; /* Kích thước nhỏ */
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.7; /* Hơi mờ */
+}
+
+.color-controls, .frame-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.color-swatch {
+  width: 35px;
+  height: 35px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+.color-swatch.selected {
+  border-color: #E91E63;
+  box-shadow: 0 0 5px #E91E63;
+}
+
+.frame-button {
+  width: 50px;
+  height: 40px;
+  border: 3px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 5px;
+  color: transparent;
+  transition: all 0.2s;
+}
+.frame-button.selected {
+  border-color: #E91E63;
+}
+.frame1 { border-color: red; }
+.frame2 { border-style: dashed; border-color: green; }
+.frame3 { border-style: dotted; border-color: blue; }
+
+.theme-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.layout-button, .theme-button {
+  padding: 8px 12px;
+  border: 2px solid #E91E63;
+  color: #E91E63;
+  border-radius: 5px;
+  background: #FFEFF3;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+.layout-button:hover, .theme-button:hover {
+  background: #E91E63;
+  color: #fff;
+}
+.layout-button.selected, .theme-button.selected {
+  background: #E91E63;
+  color: #fff;
+}
+
+.draggable-sticker {
+  position: absolute;
+  width: 80px;
+  height: auto;
+  user-select: none;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.layout-button {
+  flex-grow: 1;
+}
+
+.button-main, .button-secondary {
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.button-main {
+  background-color: #FFEFF3;
+  border: 2px solid #E91E63;
+  color: #E91E63;
+}
+.button-main:hover {
+  background-color: #E91E63;
+  color: #FFFFFF;
+}
+.button-main:disabled {
+  background-color: #9c9c9c;
+  border-color: #9c9c9c;
+  color: #fff;
+}
+.button-secondary {
+  background-color: #f0f0f0;
+  border: 2px solid #aaa;
+  color: #555;
+}
+.button-secondary:hover {
+  background-color: #aaa;
+  color: #fff;
+}
+.action-buttons {
+  display: flex;
+  margin-top: 20px;
+  width: 100%;
+  justify-content: center;
+  grid-column: 1 / -1;
+}
